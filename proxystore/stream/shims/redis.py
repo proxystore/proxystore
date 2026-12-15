@@ -98,7 +98,7 @@ class RedisSubscriber:
         while True:
             message = self._pubsub_client.get_message(
                 ignore_subscribe_messages=True,
-                timeout=None,
+                timeout=None,  # type: ignore[arg-type]
             )
             if message is None:
                 # None is returned in a few cases, such as the message
